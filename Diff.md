@@ -8,7 +8,7 @@ A diff file is a file to make:
 
 ## Creating .diff files using the tortoise menu
 1.  right click on the folder
-2.  goto TortoiseSVN menu
+2.  goto TortoiseGIT menu
 3.  click create patch
 4.  save as .diff file
 
