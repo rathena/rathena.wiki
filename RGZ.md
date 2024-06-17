@@ -37,47 +37,49 @@ End entry is the last entry inside the archive, and makes the patcher stop parsi
 
 ### Hex Workshop Definition File (ragnarok.hsl)
 
-`/********************`
-`* `
-`* Ragnarok Resource files to view and edit`
-`*`
-`*/`
-`#include "standard-types.hsl"`
-`#pragma displayname("Ragnarok GZip") ;`
-`#pragma fileextensions(".rgz") ;`
-`#pragma byteorder(little_endian) `
-`//#pragma maxarray(65536)`
-`#pragma hide()`
-`struct FILESTRUCT`
-`{`
-`   BYTE type;`
-`   `
-`   struct tagFILENAME`
-`   {`
-`       BYTE length;`
-`       char string[length];`
-`   };`
-`   `
-`   switch (type)`
-`   {`
-`       case 0x66:`
-`           struct FILECONTENTS`
-`           {`
-`               DWORD length;`
-`               blob  contents[length];`
-`           };`
-`           break;`
-`       default:`
-`       `
-`           break;`
-`   };`
-`   `
-`};`
-`#pragma show()`
-`struct files`
-`{`
-`   struct FILESTRUCT entries[256];`
-`};`
+```
+/********************
+*
+* Ragnarok Resource files to view and edit
+*
+*/
+#include "standard-types.hsl"
+#pragma displayname("Ragnarok GZip") ;
+#pragma fileextensions(".rgz") ;
+#pragma byteorder(little_endian)
+//#pragma maxarray(65536)
+#pragma hide()
+struct FILESTRUCT
+{
+   BYTE type;
+
+   struct tagFILENAME
+   {
+       BYTE length;
+       char string[length];
+   };
+
+   switch (type)
+   {
+       case 0x66:
+           struct FILECONTENTS
+           {
+               DWORD length;
+               blob  contents[length];
+           };
+           break;
+       default:
+
+           break;
+   };
+
+};
+#pragma show()
+struct files
+{
+   struct FILESTRUCT entries[256];
+};
+```
 
 Tools
 -----
