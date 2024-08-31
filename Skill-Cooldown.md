@@ -15,4 +15,4 @@ Introduced in , cooldown persistency allows skills with long cool downs (for exa
 
 ### Modifying
 
-All skill cooldowns are stored in , its **cooldown** column defines how many *milliseconds* it's cooldown should last. ^_^
+All skill cooldowns are stored in `skill_db.yml`, its **cooldown** column defines how many *milliseconds* it's cooldown should last. ^_^
